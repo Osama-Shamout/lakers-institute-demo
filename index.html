@@ -321,7 +321,7 @@ body.dw-on .dw-bg{opacity:1;pointer-events:auto}
  .pano img{aspect-ratio:4/3;object-position:30% 50%}
  .ribbon{font-size:.78rem}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -542,7 +542,8 @@ body.dw-on .dw-bg{opacity:1;pointer-events:auto}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches; // softened, not removed
+const R=false;
 const WA='966553335504';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
@@ -690,7 +691,7 @@ $('#lbx').onclick=closeLb;$('#lb').addEventListener('click',e=>{if(e.target.id==
 
 /* ---------- motion ---------- */
 gsap.registerPlugin(ScrollTrigger);
-if(!R){const lenis=new Lenis({duration:1.1});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+if(!RM){const lenis=new Lenis({duration:1.1});window.__lenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-20})}}));}
 ScrollTrigger.create({start:60,onToggle:s=>$('#nav').classList.toggle('stuck',s.isActive)});
 
@@ -764,7 +765,7 @@ if(!R){
  const t1=gsap.to(m,{xPercent:-50,duration:28,ease:'none',repeat:-1});
  const t2=gsap.fromTo(m2,{xPercent:-50},{xPercent:0,duration:34,ease:'none',repeat:-1});
  const sk=gsap.quickTo([m,m2],'skewX',{duration:.4,ease:'power3'});
- ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity();const k=gsap.utils.clamp(-8,8,v/-220);sk(k);const ts=1+Math.min(4,Math.abs(v)/600);t1.timeScale(ts);t2.timeScale(ts);gsap.to([t1,t2],{timeScale:1,duration:1,delay:.1,overwrite:'auto'})}});
+ RM||ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity();const k=gsap.utils.clamp(-8,8,v/-220);sk(k);const ts=1+Math.min(4,Math.abs(v)/600);t1.timeScale(ts);t2.timeScale(ts);gsap.to([t1,t2],{timeScale:1,duration:1,delay:.1,overwrite:'auto'})}});
  // kids: panorama opens like a window
  gsap.fromTo('.pano',{clipPath:'inset(12% 18% 12% 18% round 28px)'},{clipPath:'inset(0% 0% 0% 0% round 28px)',ease:'none',scrollTrigger:{trigger:'.pano',start:'top 90%',end:'top 35%',scrub:true}});
  gsap.fromTo('.pano img',{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:'.pano',start:'top bottom',end:'bottom top',scrub:true}});
